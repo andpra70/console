@@ -2,6 +2,7 @@ import type { WorkbenchHeaderProps } from './types'
 import type { Tab } from '../../shared/model'
 
 export const tabs: { id: Tab; label: string }[] = [
+  { id: 'dashboard', label: 'Dashboard' },
   { id: 'terminal', label: 'Terminale' },
   { id: 'files', label: 'File' },
   { id: 'editor', label: 'Editor' },

@@ -17,7 +17,7 @@ FROM ubuntu:24.04
 RUN apt-get update \
     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
         bash build-essential ca-certificates curl file git iproute2 iputils-ping jq less \
-        nano openssh-client procps python3 python3-pip python3-venv rsync \
+        nano openssh-client procps util-linux python3 python3-pip python3-venv rsync \
         tar unzip xz-utils zip \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=build /usr/local/bin/bun /usr/local/bin/bun

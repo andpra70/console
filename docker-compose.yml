@@ -13,9 +13,14 @@ services:
       CONSOLE_OIDC_INTERNAL: ${CONSOLE_OIDC_INTERNAL:-}
       CONSOLE_OIDC_ISSUER: ${CONSOLE_OIDC_ISSUER:-${CONSOLE_OIDC_INTERNAL:-}}
       CONSOLE_PUBLIC_ORIGIN: ${CONSOLE_PUBLIC_ORIGIN:-}
+      CONSOLE_SYSLOG: ${CONSOLE_SYSLOG:-/run/console-logs/syslog}
+      CONSOLE_ACCESS_LOG: ${CONSOLE_ACCESS_LOG:-/run/console-logs/front-controller-access.log}
+      CONSOLE_WTMP: ${CONSOLE_WTMP:-/var/log/wtmp}
+      CONSOLE_UTMP: ${CONSOLE_UTMP:-}
     volumes:
       - ./data:/data
       - ./public-files:/public-files
+      - ./logs:/run/console-logs:ro
     read_only: true
     tmpfs:
       - /tmp

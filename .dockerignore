@@ -6,3 +6,4 @@ data
 public-files
 tests
 .github
+logs/

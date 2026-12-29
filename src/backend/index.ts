@@ -1,6 +1,7 @@
 import { realpathSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { consoleAuth } from './auth/auth'
+import { dashboard } from './dashboard/dashboard'
 import { files } from './files/files'
 import { terminalHandler } from './terminal/terminal'
 import { widgetRedirect } from './auth/widget'
@@ -62,6 +63,12 @@ const server = Bun.serve({
       const authorization = request.headers.get('authorization') || ''
       const denial = await auth.authorize(authorization)
       if (denial) return denial
+      if (path === '/api/dashboard') {
+        if ((origin && !sameOrigin) || request.headers.get('sec-fetch-site') === 'cross-site') {
+          return new Response(null, { status: 403 })
+        }
+        return dashboard(request)
+      }
       if (path === '/api/session') {
         return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } })
       }

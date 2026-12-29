@@ -1,4 +1,4 @@
-export type Tab = 'terminal' | 'files' | 'editor'
+export type Tab = 'dashboard' | 'terminal' | 'files' | 'editor'
 
 export interface FileEntry {
   name: string

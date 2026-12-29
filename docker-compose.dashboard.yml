@@ -1,0 +1,18 @@
+# Da sovrapporre al Compose del front-controller: il gateway scrive e la console legge.
+services:
+  front-controller:
+    volumes:
+      - console-gateway-log:/var/log/nginx
+  front-controller-console:
+    volumes:
+      - console-gateway-log:/var/log/nginx:ro
+      - type: bind
+        source: ${CONSOLE_SYSLOG_HOST:-/var/log/syslog}
+        target: /var/log/syslog
+        read_only: true
+        bind:
+          create_host_path: false
+    group_add:
+      - "${CONSOLE_SYSLOG_GID:-4}"
+volumes:
+  console-gateway-log:
