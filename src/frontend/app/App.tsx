@@ -9,7 +9,10 @@ const Terminal = lazy(() => import('../terminal/Terminal'))
 const storageKey = 'front-controller-console'
 
 export default function App({ onLogout }: { onLogout: () => void }) {
-  const [tab, setTab] = useState<Tab>(() => tabs.find(({ id }) => id === sessionStorage.getItem(storageKey))?.id || 'dashboard')
+  const [tab, setTab] = useState<Tab>(() => {
+    const saved = sessionStorage.getItem(storageKey)
+    return tabs.find(({ id }) => id === saved)?.id || 'dashboard'
+  })
   const [target, setTarget] = useState<EditorTarget>()
   const [editorRevision, setEditorRevision] = useState(0)
   const dirty = useRef(false)

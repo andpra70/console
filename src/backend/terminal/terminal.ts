@@ -4,6 +4,7 @@ import type { TerminalRequest, TerminalResponse } from '../../shared/model'
 
 interface TerminalSession {
   shell?: Subprocess
+  container?: string
   session: Session
   check?: ReturnType<typeof setInterval>
 }
@@ -29,7 +30,10 @@ export function terminalHandler(cwd: string): WebSocketHandler<TerminalSession> 
         if (!await session.valid()) socket.close(1008, 'Sessione scaduta')
       }, 30_000)
       try {
-        const shell = Bun.spawn(['/bin/bash', '--noprofile', '--rcfile', `${import.meta.dir}/bashrc`, '-i'], {
+        const command = socket.data.container
+          ? ['docker', 'exec', '-it', socket.data.container, '/bin/sh']
+          : ['/bin/bash', '--noprofile', '--rcfile', `${import.meta.dir}/bashrc`, '-i']
+        const shell = Bun.spawn(command, {
           cwd,
           env: {
             PATH: process.env.PATH,
@@ -53,7 +57,7 @@ export function terminalHandler(cwd: string): WebSocketHandler<TerminalSession> 
         })
         socket.data.shell = shell
       } catch {
-        send(socket, { type: 'error', data: 'Impossibile avviare Bash.' })
+        send(socket, { type: 'error', data: 'Impossibile avviare il terminale.' })
         socket.close(1011)
       }
     },

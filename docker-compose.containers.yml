@@ -1,0 +1,7 @@
+# docker compose -f docker-compose.yml -f docker-compose.containers.yml up -d --build
+services:
+  front-controller-console:
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    group_add:
+      - "${CONSOLE_DOCKER_GID:?Impostare CONSOLE_DOCKER_GID con il gruppo del socket Docker}"

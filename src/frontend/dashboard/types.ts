@@ -1,13 +1,15 @@
 import type { Cell, DataTable, Format, Section, Sample } from '../../shared/dashboard'
 
+export type DashboardSection = Section | 'containers'
+
 export interface SectionInfo {
   name: string
   title: string
   icon: string
 }
 export interface NavigationProps {
-  current: Section
-  onChange: (id: Section) => void
+  current: DashboardSection
+  onChange: (id: DashboardSection) => void
 }
 export interface RefreshProps {
   timestamp?: number

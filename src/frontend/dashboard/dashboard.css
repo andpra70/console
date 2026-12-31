@@ -188,3 +188,5 @@
   .dash-percent .dash-meter { display: none; }
   .dash-breakdown { gap: 14px; }
 }
+
+.dash-workspace > .containers-page { padding: 0; height: auto; }

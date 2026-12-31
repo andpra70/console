@@ -1,5 +1,4 @@
-import { sections } from '../../../shared/dashboard'
-import { labels } from '../sections'
+import { dashboardSections as sections, labels } from '../sections'
 import type { NavigationProps } from '../types'
 
 export default function DashboardNav({ current, onChange }: NavigationProps) {

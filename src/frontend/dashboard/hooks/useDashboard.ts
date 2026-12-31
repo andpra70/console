@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import type { Sample, Section, Snapshot } from '../../../shared/dashboard'
+import type { Sample, Snapshot } from '../../../shared/dashboard'
+import type { DashboardSection } from '../types'
 import { fetchSection } from '../api'
 import { refreshMs } from '../sections'
 
 export function useDashboard() {
-  const [section, select] = useState<Section>('status')
+  const [section, select] = useState<DashboardSection>('status')
   const [snapshot, setSnapshot] = useState<Snapshot>()
   const [history, setHistory] = useState<Sample[]>([])
   const [paused, setPaused] = useState(false)
@@ -14,6 +15,7 @@ export function useDashboard() {
   const [revision, setRevision] = useState(0)
 
   useEffect(() => {
+    if (section === 'containers') return
     let timer: ReturnType<typeof setTimeout>
     let request: AbortController | undefined
     let needsUpdate = manual.current || !paused || snapshot?.section !== section
@@ -69,7 +71,7 @@ export function useDashboard() {
     }
   }, [section, revision, paused])
 
-  function changeSection(next: Section) {
+  function changeSection(next: DashboardSection) {
     if (section === next) return
     setError('')
     select(next)

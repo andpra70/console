@@ -4,7 +4,7 @@ import TerminalScreen from './TerminalScreen'
 import TerminalToolbar from './TerminalToolbar'
 import type { ConnectionState } from './types'
 
-export default function Terminal({ active }: TerminalProps) {
+export default function Terminal({ active, container }: TerminalProps) {
   const [attempt, setAttempt] = useState(0)
   const [status, setStatus] = useState<ConnectionState>('connecting')
 
@@ -16,7 +16,7 @@ export default function Terminal({ active }: TerminalProps) {
   return (
     <div className="terminal">
       <TerminalToolbar status={status} onReconnect={reconnect} />
-      <TerminalScreen key={attempt} active={active} onStatus={setStatus} />
+      <TerminalScreen key={attempt} active={active} container={container} onStatus={setStatus} />
     </div>
   )
 }

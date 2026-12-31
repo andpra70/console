@@ -11,6 +11,8 @@ COPY .env ./.env
 RUN grep -E '^CONSOLE_ALLOWED_(EMAIL|SUB)=' .env > /app/console.env
 RUN bun run --bun build && bun install --production --frozen-lockfile
 
+FROM docker:27-cli AS docker-cli
+
 FROM node:24-bookworm-slim AS node-runtime
 
 FROM ubuntu:24.04
@@ -20,6 +22,7 @@ RUN apt-get update \
         nano openssh-client procps util-linux python3 python3-pip python3-venv rsync \
         tar unzip xz-utils zip \
     && rm -rf /var/lib/apt/lists/*
+COPY --from=docker-cli /usr/local/bin/docker /usr/local/bin/docker
 COPY --from=build /usr/local/bin/bun /usr/local/bin/bun
 COPY --from=node-runtime /usr/local/bin/node /usr/local/bin/node
 COPY --from=node-runtime /usr/local/lib/node_modules/ /usr/local/lib/node_modules/

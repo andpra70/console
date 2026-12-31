@@ -5,7 +5,7 @@ import type { TerminalRequest, TerminalResponse } from '../../shared/model'
 import { connectTerminal } from './connection'
 import type { ConnectionState } from './types'
 
-export function mountTerminal(host: HTMLDivElement, onStatus: (state: ConnectionState) => void) {
+export function mountTerminal(host: HTMLDivElement, onStatus: (state: ConnectionState) => void, container?: string) {
   const terminal = new Terminal({
     cursorBlink: false,
     cursorStyle: 'block',
@@ -42,7 +42,7 @@ export function mountTerminal(host: HTMLDivElement, onStatus: (state: Connection
   const observer = new ResizeObserver(resize)
   observer.observe(host)
   const input = terminal.onData((data) => send({ type: 'input', data }))
-  void connectTerminal(controller.signal).then((connection) => {
+  void connectTerminal(controller.signal, container).then((connection) => {
     if (controller.signal.aborted) {
       connection.close()
       return

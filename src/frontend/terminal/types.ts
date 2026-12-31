@@ -7,9 +7,11 @@ export interface TerminalToolbarProps {
 
 export interface TerminalProps {
   active: boolean
+  container?: string
 }
 
 export interface TerminalScreenProps {
   active: boolean
+  container?: string
   onStatus: (state: ConnectionState) => void
 }

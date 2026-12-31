@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { useDashboard } from './hooks/useDashboard'
 import DashboardNav from './components/DashboardNav'
 import DashboardTable from './components/DashboardTable'
@@ -8,12 +9,17 @@ import MemoryChart from './charts/MemoryChart'
 import { labels } from './sections'
 import './dashboard.css'
 
+const Containers = lazy(() => import('../containers/Containers'))
+
 export default function Dashboard() {
   const { section, changeSection, history, snapshot, pending, error, paused, refresh, togglePause } = useDashboard()
   return (
     <div className="dashboard">
       <DashboardNav current={section} onChange={changeSection} />
       <div className="dash-workspace" role="tabpanel" id="dash-report" aria-labelledby={'dash-' + section}>
+        {section === 'containers' ? <Suspense fallback={<p role="status">Caricamento containers…</p>}>
+          <Containers />
+        </Suspense> : <>
         <header className="dash-header">
           <div>
             <h2>{labels[section].title}</h2>
@@ -39,6 +45,7 @@ export default function Dashboard() {
               <DashboardTable key={section + index} table={table} compact={section === 'status' && index < 2} />
             ))}
           </div>
+        </>}
         </>}
       </div>
     </div>
